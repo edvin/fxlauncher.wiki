@@ -3,7 +3,7 @@ The cache dir option will override the directory the downloaded artifacts are pl
 If the cache dir parameter starts with the magical string `USERLIB/` this string will be replaced with an OS specific path. Consider the following parameter value:
 
 ```bash
-fxlauncher.jar --cache-dir=USERLIB/MyApp
+--cache-dir=USERLIB/MyApp
 ```
 
 The result will be:
