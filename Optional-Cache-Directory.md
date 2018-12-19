@@ -9,14 +9,16 @@ This feature can be helpful in several circumstances:
 The program parameter will override any configured value in the manifest, and the default will still be "the current working directory".
 
 ## Install Once, Updates For All
-If you [install your app for the whole system] (the default if using [an MSI installer]), the app will require admin privleges to install. After being installed, your natively installed app only contains the `fxlauncher.jar`; it still needs to download your app from the specified URI.
+If you [natively install your app for the whole system] (the default if using an [MSI, DMG, PKG, RPM, or DEB native package] ), the app will require admin privleges to install, but might not *run* with enough admin privileges to write the downloaded files to the same installation location. 
 
-With the default `cacheDir` value, FXLoader will try to cache the downloaded artifacts where it was installed—in this case, that system-wide folder—the problem is that it takes admin privileges to put things in that system-wide folder. When launching, apps don't have enough privileges to put things in that system-wide folder (can: run; can't: write). To get around this problem, we still install the app system-wide, but then tell it to put any updates it downloads somewhere it has permission to put them. 
+With the default `cacheDir` value, FXLoader will try to cache the downloaded artifacts where it was installed—in this case, that system-wide folder—the problem is that it takes admin privileges to put things in that system-wide folder and when launching apps don't have enough privileges to put things in that system-wide folder (can: run things; can't: write things). 
+
+To get around this problem, we still install the app system-wide, but then tell it to put any updates it downloads somewhere it has permission to put them. Benefits: install once, access for everyone.
 
 There are at least two strategies and two magical strings that will place your app in the correct place based on the current OS.
 
-[an MSI installer]: https://docs.oracle.com/javase/8/docs/technotes/guides/deploy/self-contained-packaging.html#r1c1-t6
-[install your app for the whole system]: https://docs.oracle.com/javase/8/docs/technotes/guides/deploy/self-contained-packaging.html#A1324980
+[MSI, DMG, PKG, RPM, or DEB native package]: https://docs.oracle.com/javase/8/docs/technotes/guides/deploy/self-contained-packaging.html#r1c1-t6
+[natively install your app for the whole system]: https://docs.oracle.com/javase/8/docs/technotes/guides/deploy/self-contained-packaging.html#A1324980
 
 ## `USERLIB`
 For when you want each user to have their *own* cache of dependencies.
@@ -33,7 +35,7 @@ The result will be:
 
 | OS			| Location           | Comments
 | ------------- |-------------|
-| Windows		| `C:/Users/{SomeUserName}/AppData/MyApp` | 
+| Windows		| `C:/Users/{SomeUserName}/AppData/Local/MyApp` | 
 | Mac			| `~/Library/Application Support/MyApp` |
 | Linux			| `~/.MyApp` |
 
