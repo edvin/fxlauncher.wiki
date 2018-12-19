@@ -35,11 +35,13 @@ The result will be:
 
 | OS			| Location           | Comments
 | ------------- |-------------|
-| Windows		| `C:/Users/{SomeUserName}/AppData/Local/MyApp` | 
+| Windows		| `%USERPROFILE%/AppData/Local/MyApp` | Why [the AppData folder]? `%USERPROFILE%` usually looks like `C:/Users/{SomeUserName}`
 | Mac			| `~/Library/Application Support/MyApp` |
 | Linux			| `~/.MyApp` |
 
-(for the unitiated the `~` symbol corresponds to the home directory on Mac/Unix systems)
+(for the unitiated the `~` symbol is a shortcut for the user's home directory on Mac/Unix systems)
+
+[the AppData folder]: https://www.howtogeek.com/318177/what-is-the-appdata-folder-in-windows/
 
 ## `ALLUSERS`
 For when you want the whole system to share *a single* cache of dependencies.
